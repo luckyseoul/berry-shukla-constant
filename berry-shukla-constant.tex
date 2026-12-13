@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.9in,bottom=0.85in,headsep=0.3in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage{caption}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{rust}{HTML}{A24920}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
+
+\titleformat{\section}{\color{navy}\sffamily\LARGE\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{0.2em}{0.6em}
+\newcommand{\head}[1]{\par\vspace{0.35em}{\color{navy}\sffamily\bfseries #1}\par\vspace{-0.15em}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\newcommand{\figcap}[2]{{\small\textcolor{teal}{\textbf{Figure #1.}} \textcolor{navy}{#2}\par}}
+
+\newtcolorbox{thm}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+
+\newcommand{\runpart}{Long-time dynamics}
+\setlength{\headheight}{15.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Curl forces}\quad\runpart}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 13 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\KB}{K_B}
+\input{figure1-data.tex}
+
+\begin{document}
+
+{\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont The Berry--Shukla connection constant\\ at rest and its two zeros\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
+\vspace{0.3em}
+
+\lab{Abstract.}For a particle driven by a changing localized flux, Berry and Shukla conjectured that a constant in the long-time expansion of its radius vanishes when the particle starts from rest. We give a computer-assisted refutation. We also show that this constant, as a function of the signed initial velocity, has a unique maximum and exactly two zeros. The proof combines comparison of solutions with rational bounds on a finite interval and an analytic bound on the remaining infinite tail.
+
+\head{The question}
+In the normalization of Berry and Shukla [1, \S8], the azimuthal force is $\mathbf{e}_\theta/r$. The angular momentum grows as $t$ and the radius solves
+\begin{equation}
+r''=t^2/r^3,\qquad r(0)=1,\qquad r'(0)=v.
+\end{equation}
+All logarithms are natural. The connection constant is [1, equation (8.33)]
+\begin{equation}
+\KB(v)=\lim_{t\to\infty}\left[\log t+\tfrac34\log(4\log t)-\frac{r(t)^4}{4t^4}\right].
+\end{equation}
+Equation (8.29) of [1] gives an equivalent integral form. Immediately after (8.33), the authors conjectured $\KB(0)=0$ on the basis of slow numerical convergence. We retain their time scale and initial radius, since a change of scale shifts the constant.
+
+\begin{thm}
+\lab{Theorem.}The limit exists for every real $v$. At rest,
+\[
+\boxed{\;-0.00664305551<\KB(0)<-0.00664305549.\;}
+\]
+The function $\KB$ is continuously differentiable and strictly increasing up to its only critical point, then strictly decreasing. Its two zeros $\alpha,\beta$ satisfy
+\[
+\begin{aligned}
+0.0017744138&<\alpha<0.0017744140,\\
+1.9849609734&<\beta<1.9849609735.
+\end{aligned}
+\]
+Thus $\KB(v)>0$ precisely on $(\alpha,\beta)$.
+\end{thm}
+
+\begin{center}
+\begin{tikzpicture}[x=6.6cm,y=0.78cm]
+  \foreach \xx in {0,0.5,1,1.5,2} {\draw[pale,line width=0.3pt] (\xx,-1.2) -- (\xx,2.6);}
+  \foreach \yy in {-1,1,2} {\draw[pale,line width=0.3pt] (-0.2,\yy) -- (2.15,\yy);}
+  \draw[navy!80,line width=0.5pt] (-0.2,0) -- (2.15,0);
+  \foreach \xx in {0,0.5,1,1.5,2} {\node[below,font=\footnotesize,text=slate] at (\xx,-1.2) {$\xx$};}
+  \foreach \yy in {-1,0,1,2} {\node[left,font=\footnotesize,text=slate] at (-0.2,\yy) {$\yy$};}
+  \node[font=\footnotesize,text=navy] at (-0.05,2.85) {$K_B(v)$};
+  \node[font=\footnotesize,text=navy] at (2.2,-1.45) {$v$};
+  \draw[teal,line width=0.9pt] plot[smooth] coordinates {\figonedata};
+  \fill[rust] (0.0017744,0) circle (1.6pt) node[above right,font=\footnotesize] {$\alpha$};
+  \fill[rust] (1.98496,0) circle (1.6pt) node[above left,font=\footnotesize] {$\beta$};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.6em}
+\figcap{1}{A numerical illustration of the two crossings. At this scale the first looks indistinguishable from zero. The sign proof uses interval arithmetic and does not depend on the plotted curve.}
+
+\newpage
+\section{A monotone bound and the shape of the curve}
+Use the variables of [1, (8.10)] and put $s=\log t$, $z=r/t$, $u=dz/ds=r'-z$. Dots in this note denote differentiation in $s$. Then
+\[
+\dot z=u,\qquad \dot u=z^{-3}-u,\qquad \frac{d}{ds}\Bigl(\tfrac12u^2+\tfrac12z^{-2}\Bigr)=-u^2.
+\]
+Start at any sufficiently small $t>0$, where $z>0$ and $u<0$. The energy bound prevents $z$ from reaching zero and gives global forward existence. While $u\le0$, $z$ decreases and $\dot u\ge z^{-3}$, so $u$ crosses zero exactly once. Thereafter $z$ increases to infinity. A finite upper bound would give a positive lower bound on $\dot u+u$, forcing eventual linear growth of $z$.
+
+\head{A correction with a definite sign}
+Put $X=z^4$ and $w=z^3u$. Then
+\[
+\dot X=4w,\qquad \dot w=1-w+3w^2/X=1-(1-3u/z)w.
+\]
+Since $u$ is bounded, the last coefficient tends to one. Comparison with $\dot w=1-(1\pm\epsilon)w$ on the positive branch gives $w\to1$, hence $X\sim4s$. The equation for $w-1$ now has forcing $3w^2/X=O(1/s)$, so $w-1=O(1/s)$ by the integrating factor $e^s$. Define
+\begin{equation}
+B=s-X/4+3\log z+1-w,\qquad \dot B=-3w(w-1)/X.
+\end{equation}
+Thus $\dot B=O(s^{-2})$, and $B$ has a limit. Since $X/(4s)\to1$ and $w\to1$, this limit is (2). In particular, if $w>1$ at any time, it stays above one because $\dot w=3/X$ at $w=1$. From then on $B$ is a strict upper bound for $\KB$.
+
+All these limits and large-$s$ bounds are locally uniform in $v$. Fix a compact velocity interval $K$ and a level $L$. On $K$ one may start at a common small $t$ with bounded energy. Continuous dependence and a finite cover then give one time $T_0=T_0(K,L)$ with $z>L$ and $u>0$ at $s=T_0$ for every $v\in K$. Both conditions persist afterwards, and from $T_0$ on the comparisons above hold with constants depending only on $K$ and $L$.
+
+\head{A variational test for the slope}
+Return to $t$. Let $Y=\partial_vr$ and $J=r-tr'=-tu$. Direct differentiation gives
+\[
+Y''+3t^2r^{-4}Y=J''+3t^2r^{-4}J=0,\qquad (Y(0),Y'(0))=(0,1),\qquad (J(0),J'(0))=(1,0).
+\]
+Consequently $JY'-J'Y=1$ and $(Y/J)'=J^{-2}$ away from the unique zero of $J$. Since $J\sim-t/(4\log t)^{3/4}$, the ratio tends locally uniformly to a finite limit. Differentiating $s-X/4+3\log z$ in $v$ gives $(1-3/X)wY/J$. Local uniform convergence of these derivatives justifies
+\begin{equation}
+\KB'(v)=\lim_{t\to\infty}Y/J.
+\end{equation}
+Before $J$ vanishes, $Y/J$ increases from zero. At its zero $J'=-t^3/r^3<0$ and $Y=-1/J'>0$. Afterwards $Y/J$ increases from $-\infty$. Hence $\KB'(v)\le0$ exactly when $Y(t)>0$ for all $t>0$. In the equality case,\label{pg:equality}
+\[
+Y(t)=-J(t)\int_t^\infty J(a)^{-2}\,da\sim(4\log t)^{3/4},
+\]
+using the asymptotic for $J$ and integration of $(4\log a)^{3/2}/a^2$.
+
+\newpage
+\section{Uniqueness and the infinite tail}
+\lab{A single maximum.}Suppose $\KB'(v_1)\le0$ and $v_2>v_1$. Use subscripts for the corresponding solutions. We first show $D=r_2-r_1>0$ for $t>0$. While $D>0$,
+\[
+D''+aD=0,\qquad a=3t^2\int_0^1(r_1+\lambda D)^{-4}\,d\lambda<3t^2r_1^{-4}.
+\]
+Since $Y_1>0$, the derivative of $Y_1D'-Y_1'D$ is positive. Thus $D/Y_1$ increases from $v_2-v_1>0$ and no first zero of $D$ can occur. Now $3t^2r_2^{-4}<3t^2r_1^{-4}$. While $Y_2>0$, the Wronskian $Y_1Y_2'-Y_1'Y_2$ vanishes at $t=0$ and has derivative $3t^2(r_1^{-4}-r_2^{-4})Y_1Y_2>0$, so $Y_2/Y_1$ increases strictly from one. Hence $Y_2$ cannot vanish, $Y_2>0$ for all $t>0$, and $\KB'(v_2)\le0$.
+
+Equality at $v_2$ is impossible. By (4) and the equality asymptotic on page~\pageref{pg:equality}, the ratio $Y_2/Y_1$ would tend to zero if $\KB'(v_1)<0$, or to one if $\KB'(v_1)=0$. Therefore
+\[
+\KB'(v_1)\le0,\quad v_2>v_1\quad\Longrightarrow\quad \KB'(v_2)<0.
+\]
+The signs certified on page~\pageref{pg:table} give two crossings, hence a critical point by Rolle's theorem. The implication gives strict increase before that point and strict decrease after it. This proves uniqueness of both crossings and of the maximum.
+
+\head{The short sign certificate}
+At $v=0$ the interval method on page~\pageref{pg:method} gives, at $s=100$,
+\[
+1.00735<w<1.00736,\qquad -0.001196<B<-0.001195.
+\]
+By (3) this alone refutes the conjecture. For narrow bounds and the locations of the zeros, we enclose the tail from an earlier time.
+
+\head{Comparison on the outgoing branch}
+For $w>0$ use $X$ as the independent variable and set $q=1/X$. Then\label{pg:dBdX}
+\[
+4w\,dw/dX=1-w+3w^2/X,\qquad dB/dX=-3(w-1)/(4X).
+\]
+For a polynomial $P(q)$ define $\R[P]=P-1-3qP^2-4q^2PP'$. This is the residual of the first equation with $w=P(1/X)$. Start with $a_0=1$ and set
+\[
+a_j=(2j+1)\sum_{i=0}^{j-1}a_ia_{j-1-i},\qquad P(q)=\sum_{j=0}^da_jq^j,\qquad Q(q)=P(q)+a_dq^d.
+\]
+These are the formal coefficients of [1, (8.20)--(8.21)], obtained here by cancelling the first $d$ positive powers in $\R[P]$. The remaining coefficients are nonpositive. For $Q$, the coefficient at $q^d$ is $a_d$ and all higher coefficients are nonpositive. Thus $\R[Q]/q^d$ decreases on $q>0$.
+
+At $s=S$ write $X_*=X(S)$, $q_*=1/X_*$. Check $P(q_*)<w(S)<Q(q_*)$ and $\R[Q](q_*)>0$. Every $a_j$ is positive, so $P>1$ on $q>0$ and the first inequality already gives $w(S)>1$. Thus $B(S)$ is a strict upper bound for $\KB(v)$ before the tail is used. Scalar comparison keeps $P\le w\le Q$ for all $X\ge X_*$. Integrating the second equation gives
+\begin{equation}
+\boxed{\,B(S)-T(Q)\le\KB(v)\le B(S)-T(P)\,},\qquad T(P)=\tfrac34\sum_{j=1}^da_jq_*^j/j.
+\end{equation}
+No convergence assumption on the formal series is needed.
+
+\newpage
+\section{Reproducing the finite bounds}\label{pg:method}
+\lab{Interval calculation.}The accompanying \texttt{certify.py} uses integers throughout. Each endpoint is an integer multiple of $2^{-160}$, rounded outwards after multiplication, division or reciprocation. The main calculation uses Taylor order $N=24$ and $(S,d)=(48,10)$. The short sign test uses $S=100$. The step is $h=1/16$ for $t\in[0,1]$, then $h=1/24$, $1/8$ and $1/4$ for $s$ in $[0,3]$, $[3,8]$ and $[8,S]$.
+Start with $(r,r')=(1,v)$, then at $t=1$ switch to $(z,u)=(r,r'-r)$. For either system denote the state by $(x,V)$ and use ordinary Taylor coefficients $X_k,V_k,b_k$ of $x,V,x^{-3}$ at the current point. The identity $xb'=-3x'b$ gives
+\[
+b_0=X_0^{-3},\qquad b_k=-\frac{\sum_{i=1}^k(k+2i)X_ib_{k-i}}{kX_0},\qquad X_{k+1}=V_k/(k+1).
+\]
+With $t_0$ the current time in the first system and negative subscripts read as zero,
+\[
+(k+1)V_{k+1}=\begin{cases}t_0^2b_k+2t_0b_{k-1}+b_{k-2}&\text{in }t,\\ b_k-V_k&\text{in }s.\end{cases}
+\]
+\lab{Remainder.}Enlarge the starting velocity interval by one on each side to get $U$. Enlarge the position interval on each side by $h\max_U|V|$. The code checks that the position stays positive in this box and $h\sup|V'|<1$ throughout it over the step. The velocity cannot leave first and integration then confines the position. Evaluating the recurrences on this whole box, including the time interval, encloses the order-$N$ coefficients in Taylor's remainder theorem.
+
+\lab{Mean-value step.}Write $T$ for the pair of Taylor polynomials of degree $N-1$, evaluated at the step $h$, as a function of the starting state, and let $\Omega$ be the starting box with midpoint $c$. The mean-value theorem gives
+\[
+T(\Omega)\subset T(c)+DT(\Omega)\,(\Omega-c).
+\]
+The code evaluates $T(c)$ by the recurrences at the point $c$, and the Jacobian $DT(\Omega)$ by running the same recurrences on triples (value, $\partial/\partial x$, $\partial/\partial V$) over $\Omega$. Adding the remainder gives the new state. Evaluating $T$ directly on the starting intervals would not work: at $v=0$ the widths then grow by about a factor $e$ per unit of $s$, and the check $h\sup|V'|<1$ fails at $s=43$.
+
+For $\log z$, sum 160 terms of $2\operatorname{arctanh}y$ with $y=(z-1)/(z+1)$. On the checked interval $0\le y\le3/4$ the omitted tail lies in $[0,y^{321}]$. At $s=S$ the quantities $B$, $P(q_*)$, $Q(q_*)$, $\R[Q](q_*)$, $T(P)$ and $T(Q)$ are evaluated in the same interval arithmetic, with $q_*$ an interval, so the checks for (5) are verified rigorously.
+
+\head{Outward bounds from (5)}\label{pg:table}
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$v$ & Lower bound for $\KB(v)$ & Upper bound for $\KB(v)$\\
+\midrule
+$0$ & $-0.00664305551$ & $-0.00664305549$\\
+$0.0017744138$ & $-3.31\cdot10^{-10}$ & $-3.19\cdot10^{-10}$\\
+$0.0017744140$ & $4.18\cdot10^{-10}$ & $4.30\cdot10^{-10}$\\
+$1$ & $2.34259$ & $2.34260$\\
+$1.9849609734$ & $3.83\cdot10^{-10}$ & $3.96\cdot10^{-10}$\\
+$1.9849609735$ & $-3.00\cdot10^{-10}$ & $-2.87\cdot10^{-10}$\\
+$2$ & $-0.10414$ & $-0.10413$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \texttt{python3 -I certify.py} with no external packages. In about ten seconds it prints a narrower enclosure for each row and confirms the checks for (5) and the short certificate. A repeat at $(N,S,d)=(28,64,12)$ gives $-0.006643055500989<\KB(0)<-0.006643055500965$.
+
+\head{Why the sign matters}
+The relative correction to the radius tends to zero. For the time needed to complete a fixed number of turns, the same constant enters as a multiplicative factor. Section~4 computes this factor and checks the first three turn times directly.
+
+\section{The time to complete a turn}
+Let $t_n$ be the time of the $n$th complete revolution, with initial angle and angular momentum zero. In the units of (1), angular momentum gives $d\theta/dt=t/r^2$. Direct differentiation or [1, (8.6)] gives
+\[
+2\theta=(r')^2+t^2/r^2-v^2=(z+u)^2+z^{-2}-v^2.
+\]
+Thus $\theta$ is strictly increasing for $t>0$ and tends to infinity. Each $t_n$ is unique.
+
+\begin{thm}
+\lab{Corollary.}For fixed $v$, set $L_n=2\pi n+v^2/2$. Then
+\[
+t_n=\frac{\exp\{L_n^2-3/2+\KB(v)\}}{(2L_n)^{3/2}}\left(1+\frac1{L_n^2}+O(L_n^{-4})\right).
+\]
+At rest, the ratio to the same expression with $\KB$ set to zero tends to $e^{\KB(0)}\approx0.9933789608$.
+\end{thm}
+
+\lab{Proof.}From $w-1=O(1/X)$ and $\dot X=4w$, the difference $e=w-1-3/X$ satisfies $\dot e+e=O(X^{-2})$. Since $X\sim4s$, integration gives $e=O(X^{-2})$. Hence $w=1+3/X+O(X^{-2})$. Integration of $dB/dX$ from page~\pageref{pg:dBdX} now yields $B=\KB+9/(4X)+O(X^{-2})$. Returning to (3) gives
+\[
+s=X/4-\tfrac34\log X+\KB+21/(4X)+O(X^{-2}).
+\]
+Write $L=\theta+v^2/2$. The angular identity gives
+\[
+2L=\sqrt X\left(1+\frac{2w+1}{X}+\frac{w^2}{X^2}\right)=\sqrt X\left(1+\frac3X+\frac7{X^2}+O(X^{-3})\right).
+\]
+Thus $L^2=X/4+3/2+23/(4X)+O(X^{-2})$ and $\log(2L)=\frac12\log X+3/X+O(X^{-2})$. Substitution in $s$ leaves a correction $4/X=L^{-2}+O(L^{-4})$. At $\theta=2\pi n$, exponentiating proves the formula.\hfill$\square$
+
+\head{A separate calculation at rest}
+The following comparison uses the numerical $t_n$ column of [1, Table 3, p.~15]. Enclosures in the right column use (1) and the angular identity alone. The first entry agrees at the printed precision. The second and third do not.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$n$ & Published $t_n$ & Enclosure of $t_n$\\
+\midrule
+1 & $7.138\times10^{14}$ & $(7.138398,\ 7.138399)\times10^{14}$\\
+2 & $6.746\times10^{65}$ & $(6.747262,\ 6.747264)\times10^{65}$\\
+3 & $1.946\times10^{151}$ & $(1.948653,\ 1.948655)\times10^{151}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The published values for $n=2,3$ are low by $1.9\cdot10^{-4}$ and $1.4\cdot10^{-3}$ relative. These differences are far smaller than the factor $e^{\KB(0)}$, which differs from one by $0.66\%$, so they are not explained by the conjecture. They most likely come from integration error in [1].
+
+The script \texttt{turns.py} encloses the signs of $2\theta-4\pi n$ at both ends of intervals of width $2^{-28}$ in $s$, with the Taylor method and arithmetic of \texttt{certify.py}. It takes $\pi=16\arctan(1/5)-4\arctan(1/239)$ from the two series through degrees $75$ and $23$ with alternating remainders, and $e^s$ from the exponential series through degree 64 at $s/512$ followed by nine squarings. For $0\le s/512\le1$ that tail is at most $2/65$ times the last term.
+
+\lab{Files.}\texttt{certify.py}, \texttt{turns.py} and \texttt{figure1.py} accompany this note with their outputs and SHA-256 digests. The third only draws Figure~1 in floating point.\newline All files are kept in the repository \mbox{\href{https://github.com/luckyseoul/berry-shukla-constant}{\nolinkurl{github.com/luckyseoul/berry-shukla-constant}}} and archived at \mbox{\href{https://doi.org/10.5281/zenodo.25142993}{\nolinkurl{10.5281/zenodo.25142993}}}.
+
+\head{Reference}
+{\small
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[{[1]}] M.~V. Berry and P. Shukla, \href{https://doi.org/10.1088/1751-8113/45/30/305201}{Classical dynamics with curl forces, and motion driven by time-dependent flux}. \emph{J. Phys. A: Math. Theor.} \textbf{45} (2012), 305201. \href{https://doi.org/10.1088/1751-8113/45/30/305201}{10.1088/1751-8113/45/30/305201}.
+\end{enumerate}}
+
+\vspace{0.4em}
+{\footnotesize\sffamily\textcolor{slate}{Prepared with AI assistance in the research, writing and code. Independent review is pending.}}
+
+\end{document}

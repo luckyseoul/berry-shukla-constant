@@ -1,0 +1,14 @@
+turns.py: v = 0, 2 theta(s_n) = 4 pi n, sign certified at both ends of [a, a + 2^-28]
+pi in [3.141592653589793, 3.141592653589793], width 4.6e-46
+
+n = 1: s_n in (34.201679740101, 34.201679743826)  [a = 9180943497/2^28]
+       t_n in (7.138398, 7.138399) x 10^14;  inside the note's (7.138398, 7.138399) x 10^14: True
+       Berry-Shukla Table 3 prints 7.138e+14; relative difference -5.58e-05
+n = 2: s_n in (151.577167969197, 151.577167972922)  [a = 40688686203/2^28]
+       t_n in (6.747262, 6.747263) x 10^65;  inside the note's (6.747262, 6.747264) x 10^65: True
+       Berry-Shukla Table 3 prints 6.746e+65; relative difference -1.87e-04
+n = 3: s_n in (348.357487790287, 348.357487794012)  [a = 46755750543/2^28]
+       t_n in (1.948653, 1.948654) x 10^151;  inside the note's (1.948653, 1.948655) x 10^151: True
+       Berry-Shukla Table 3 prints 1.946e+151; relative difference -1.36e-03
+
+All stated enclosures verified.

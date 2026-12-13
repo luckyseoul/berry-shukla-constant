@@ -1,0 +1,21 @@
+certify.py: endpoints in 2^-160 Z, outward rounding, mean-value Taylor steps
+Main calculation: N = 24, (S, d) = (48, 10); steps 1/16 in t on [0,1], then 1/24, 1/8, 1/4 in s
+
+             v    lower bound for K_B(v)    upper bound for K_B(v)  tail hyp.  note bound holds
+             0     -0.006643055508565582     -0.006643055497816088       True  True  (1.0 s)
+  0.0017744138    -3.299496687065015E-10    -3.191859136347913E-10       True  True  (1.0 s)
+  0.0017744140     4.182881581502555E-10     4.290519132235733E-10       True  True  (1.0 s)
+             1         2.342597654025659         2.342597654043266       True  True  (1.0 s)
+  1.9849609734     3.838586024148950E-10     3.949175561860235E-10       True  True  (0.9 s)
+  1.9849609735    -2.993078970174123E-10    -2.882489432475184E-10       True  True  (1.1 s)
+             2       -0.1041375623935006       -0.1041375623826256       True  True  (1.0 s)
+
+Short certificate, v = 0, s = 100:
+  w in [1.0073542203416369, 1.0073542203416415]   1.00735 < w < 1.00736: True
+  B in [-0.0011952603815290580, -0.0011952603811934231]   -0.001196 < B < -0.001195: True
+  Since w > 1, B is a strict upper bound for K_B(0), so K_B(0) < -0.001195 < 0.
+
+Repeat at (N, S, d) = (28, 64, 12), v = 0:
+  -0.006643055500987669 < K_B(0) < -0.006643055500965760;  tail hypotheses: True;  inside (-0.006643055500989, -0.006643055500965): True
+
+All stated bounds verified.
