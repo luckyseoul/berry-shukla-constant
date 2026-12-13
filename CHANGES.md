@@ -1,6 +1,6 @@
 # Berry–Shukla connection-constant note: changes from the first draft (13 December 2026)
 
-The note now names its repository (github.com/luckyseoul/berry-shukla-constant) and its reserved DOI (10.5281/zenodo.25142993).
+The note now names its repository (github.com/luckyseoul/berry-shukla-constant) and its Zenodo record, published under DOI 10.5281/zenodo.25142993.
 
 ## Required fix: §3 now describes the method that works
 
