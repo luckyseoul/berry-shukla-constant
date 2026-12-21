@@ -1,6 +1,6 @@
 # The Berry–Shukla connection constant at rest and its two zeros
 
-[Read the research draft](berry-shukla-constant.pdf) · [LaTeX source](berry-shukla-constant.tex) · Archived at [10.5281/zenodo.25142993](https://doi.org/10.5281/zenodo.25142993)
+[Read the research draft](berry-shukla-constant.pdf) · [LaTeX source](berry-shukla-constant.tex) · Archived at [10.5281/zenodo.25142992](https://doi.org/10.5281/zenodo.25142992)
 
 For a particle driven by a changing localized flux, M. V. Berry and P. Shukla found a connection constant K_B in the long-time expansion of the radius ([J. Phys. A 45, 305201](https://doi.org/10.1088/1751-8113/45/30/305201), §8). After their equation (8.33) they conjectured that K_B(0) = 0 for a particle starting from rest.
 
